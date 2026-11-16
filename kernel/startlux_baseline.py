@@ -39,9 +39,9 @@ m = StartLuxDecision(MDIR)
 
 N_ITEMS = int(os.environ.get("N_ITEMS", "40"))
 SKIP = int(os.environ.get("SKIP", "2500"))
-CALL_RE = re.compile(r"([A-Za-z_][\w]*)\s*\(")
+CALL_RE = re.compile(r"([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(")  # canonical: src/toolcall.py
 TOOL_RE = re.compile(
-    r'"name"\s*:\s*"([\w]+)"\s*,\s*"description"\s*:\s*"([^"]{0,300})')
+    r'"name"\s*:\s*"([^"]+)"\s*,\s*"description"\s*:\s*"([^"]{0,300})')
 
 ds = load_dataset("Team-ACE/ToolACE", split="train", streaming=True)
 items = []

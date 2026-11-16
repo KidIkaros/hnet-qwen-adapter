@@ -99,8 +99,9 @@ for i in range(2):
     src_writer_cell(),
 
     code_cell("""# Cell 2: data — load pinned ToolACE slice 560-659 from v1 bundle.
-def norm_name(s):
-    return re.sub(r'[^a-z0-9]+', '', (s or '').lower())
+# norm_name comes from the bundled src/toolcall.py (postmortem 2025-11-16:
+# single canonical normalizer; also fixes CALL_RE spaces/slashes grammar).
+from src.toolcall import norm_name
 
 items = json.load(open("/kaggle/working/items.json"))
 assert len(items) == 100, f"expected 100 items, got {len(items)}"

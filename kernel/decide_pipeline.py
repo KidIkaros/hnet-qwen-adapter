@@ -43,9 +43,9 @@ NOUL_TAU = float(os.environ.get("NOUL_TAU", "0.55"))
 N_ITEMS = int(os.environ.get("N_ITEMS", "60"))
 GEN_LEN = int(os.environ.get("GEN_LEN", "300"))
 SKIP = int(os.environ.get("SKIP", "1224"))
-CALL_RE = re.compile(r"([A-Za-z_][\w]*)\s*\(")
+CALL_RE = re.compile(r"([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(")  # canonical: src/toolcall.py
 TOOL_RE = re.compile(
-    r'"name"\s*:\s*"([\w]+)"\s*,\s*"description"\s*:\s*"([^"]{0,300})')
+    r'"name"\s*:\s*"([^"]+)"\s*,\s*"description"\s*:\s*"([^"]{0,300})')
 ARG_RE = re.compile(r'"(properties|parameters)"\s*:\s*\{\s*"([\w]+)"')
 
 trunk, hn, meta = build_model()

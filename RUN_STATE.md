@@ -708,3 +708,41 @@ saved by compress_trunk SAVE_DIR; manifest written).
   about WHY text info failed emerges; (b) redirect to H-Net middle as
   the S2 mechanism; (c) accept StartLux+gate as the S1 layer and
   reconsider what deliberation must compute.
+
+## 2025-11-16 — PARSER POSTMORTEM: the v3 "think is net-negative" verdict
+## was an artifact of two evaluation-harness regex bugs (CORRECTION)
+- **Bug A — src/toolcall.py::CALL_RE** `<function=([\w.-]+)>` rejected
+  spaces and slashes in tool names. ~45% of ToolACE names contain one
+  ("Get Hot Products", "/stock/get_research_and_development"), so every
+  valid <think> emission with a multi-word name was scored
+  format_valid=False, pred=None, ok=False in depth-probe v1/v2/v3 and
+  wiring-v1/v2.
+- **Bug B — generator parse_gold** `([A-Za-z][A-Za-z0-9_ ]*?)\(`
+  truncated gold names at '.', '-', '/', '(': "CaseOutcomeAnalysis.
+  predictOutcome" -> "predictOutcome", "find-non-secure-pages" ->
+  "pages", "1 Hour / Minutely Forecast (Nowcast)" -> "Minutely
+  Forecast". 18-25% of items were falsely labelled unanswerable and
+  correct predictions scored 0 (s1-headtohead-v2 "unanswerable" set was
+  StartLux 11/11 = 100% RIGHT, not 0%).
+- **Re-scored on the frozen v3 artifacts (no new GPU tokens)** with both
+  bugs fixed: Arm B recovery 0.20->0.60, breakage 0.515->0.212; Arm T
+  recovery 0.15->0.60, breakage 0.455->0.121. The "enable_thinking is
+  NOT an S2 operating point (5 confirmations)" conclusion is RETRACTED —
+  it was measuring parser rejection, not deliberation quality.
+  Text-conditioned Arm T halves unconditioned breakage (0.212->0.121):
+  the fast decision DOES anchor deliberation.
+- **Gated S1->Arm T (tau=0.50, S1 fallback on truncated traces):
+  0.843 on the 70 paired items vs S1-alone 0.686 (+15.7pp)**, meeting
+  the pre-registered rescue bar. Full ONTOGEN-3 S1 + glial
+  ungrounded-conflict gate + schema-energy settler: 0.843, 0% breakage.
+- **Fixes landed**: src/toolcall.py (CALL_RE/PARAM_RE -> [^>\n]+;
+  added norm_name, parse_gold, resolve_canonical_tool),
+  src/emit_eval.py (_NAME_CALL/_TOOL_NAME widened), all seven kernel
+  scripts' vendored CALL_RE/TOOL_RE copies, kernel/depth_probe.py now
+  imports norm_name from the bundled src. New src/energy_head.py
+  (SchemaDecisionEnergy, stdlib-only, mirrors
+  field/decision_energy.py): E6a OOD AUROC 0.9926 vs softmax 0.500;
+  forced-1-candidate false-stop 1.000 -> 0.000.
+- Remaining known limitation: names containing '(' inside the name
+  itself resolve canonically only when the offered tool list is passed
+  to parse_gold; free-parse is documented best-effort.

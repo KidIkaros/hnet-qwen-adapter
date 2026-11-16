@@ -15,8 +15,11 @@ import re
 
 RUNAWAY_ONSET = 240
 _ARG = re.compile(rb'(\w+)="')
-_NAME_CALL = re.compile(r'([A-Za-z_][\w]*)\s*\(')
-_TOOL_NAME = re.compile(r'"name"\s*:\s*"([\w]+)"')
+# ToolACE names allow spaces, dots, hyphens, slashes, digit-first and
+# parenthesised suffixes — [\w]+ truncated every one of them (postmortem
+# 2025-11-16: same bug class as src/toolcall.py's pre-fix CALL_RE).
+_NAME_CALL = re.compile(r'([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(')
+_TOOL_NAME = re.compile(r'"name"\s*:\s*"([^"]+)"')
 _PROPS = re.compile(r'"properties"\s*:\s*\{')
 _PARAMS = re.compile(r'"parameters"\s*:\s*\{')
 _SCHEMA_WORDS = frozenset({
@@ -113,7 +116,7 @@ def parse_call(text) -> dict | None:
         kv = _KV.match(part)
         if kv:
             args.append((kv.group(1), part[kv.end():].strip()))
-    return {"name": m.group(1), "args": args, "closed": matched}
+    return {"name": m.group(1).strip(), "args": args, "closed": matched}
 
 
 def tool_schemas(sys_text: str) -> dict:

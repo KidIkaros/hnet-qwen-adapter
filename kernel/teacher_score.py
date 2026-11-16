@@ -52,7 +52,7 @@ from src.probe_common import stream_toolace, RESULTS               # noqa: E402
 N_ITEMS = int(os.environ.get("N_ITEMS", "60"))
 SKIP = int(os.environ.get("SKIP", "1224"))
 GEN_LEN = int(os.environ.get("GEN_LEN", "120"))
-CALL_RE = re.compile(r"([A-Za-z_][\w]*)\s*\(")
+CALL_RE = re.compile(r"([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(")  # canonical: src/toolcall.py
 
 tok = AutoTokenizer.from_pretrained(MODEL)
 bnb = BitsAndBytesConfig(load_in_4bit=True,

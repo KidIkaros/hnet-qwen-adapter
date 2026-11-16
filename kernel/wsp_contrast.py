@@ -41,7 +41,7 @@ load_ckpt(hn)
 N_ITEMS = int(os.environ.get("N_ITEMS", "30"))
 GEN_LEN = int(os.environ.get("GEN_LEN", "512"))
 SKIP = int(os.environ.get("SKIP", "2500"))
-CALL_RE = re.compile(r"([A-Za-z_][\w]*)\s*\(")
+CALL_RE = re.compile(r"([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(")  # canonical: src/toolcall.py
 
 LAYER_NAMES = ([f"enc_{i}" for i, _ in enumerate(hn.enc)]
                + [f"main_{i}" for i, _ in enumerate(hn.main)]

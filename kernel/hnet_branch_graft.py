@@ -84,7 +84,7 @@ print(f"[graft] {wrapped} layers wrapped as base+instruct branches "
 N_ITEMS = int(os.environ.get("N_ITEMS", "15"))
 GEN_LEN = int(os.environ.get("GEN_LEN", "512"))
 SKIP = int(os.environ.get("SKIP", "2500"))
-CALL_RE = re.compile(r"([A-Za-z_][\w]*)\s*\(")
+CALL_RE = re.compile(r"([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(")  # canonical: src/toolcall.py
 
 
 @torch.no_grad()

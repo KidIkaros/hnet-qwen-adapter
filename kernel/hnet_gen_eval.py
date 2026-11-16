@@ -72,8 +72,8 @@ hn.train()                                   # last_p needs train mode
 N_ITEMS = int(os.environ.get("N_ITEMS", "15"))
 GEN_LEN = int(os.environ.get("GEN_LEN", "512"))
 CAP = 4096
-CALL_RE = re.compile(r"([A-Za-z_][\w]*)\s*\(")
-TOOL_RE = re.compile(r'"name"\s*:\s*"([\w]+)"')
+CALL_RE = re.compile(r"([A-Za-z0-9_/.\-][A-Za-z0-9_ ./\-]{0,160}?)\s*\(")  # canonical: src/toolcall.py
+TOOL_RE = re.compile(r'"name"\s*:\s*"([^"]+)"')
 STOP = b"\n\nUSER:"
 
 

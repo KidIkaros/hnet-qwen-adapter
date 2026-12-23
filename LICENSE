@@ -1,0 +1,25 @@
+Licensing
+=========
+
+This work is dual-licensed under the Apache License, Version 2.0 AND the
+MIT + NO CLAUDE License (MITNC-1.0). Both licenses apply simultaneously
+(SPDX-License-Identifier: Apache-2.0 AND LicenseRef-MITNC-1.0):
+
+- LICENSE-APACHE  — Apache License, Version 2.0 (full text)
+- LICENSE-MITNC   — MIT + NO CLAUDE License, MITNC-1.0 (full text)
+
+In practical terms: everyone receives the full permissive rights of the
+Apache-2.0 license (use, copy, modify, merge, publish, distribute,
+sublicense, sell) EXCEPT the Excluded Parties defined in Section 2 of the
+MITNC-1.0 license (Anthropic, PBC, its affiliates, agents, and automated
+systems), to whom no license or right of any kind is granted — including
+for crawling, scraping, indexing, training, evaluating, benchmarking, or
+distilling this work.
+
+This notice also serves as an express machine-readable reservation of
+rights and opt-out from text and data mining (Article 4(3) of EU Directive
+2019/790 and equivalent laws worldwide) with respect to Excluded Parties.
+
+Unless you explicitly state otherwise, any contribution intentionally
+submitted for inclusion in this work by you shall be dual-licensed as
+above, without any additional terms or conditions.
